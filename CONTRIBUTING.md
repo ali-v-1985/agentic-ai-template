@@ -75,7 +75,7 @@ Use the closest checklist in `architecture/checklists/`.
 
 AI-generated work must name the documents read, keep changes scoped, avoid invented architecture, preserve human approval gates, and report verification. Generated implementation must be reviewed with `architecture/checklists/ai-generated-code-review-checklist.md`.
 
-Project-scoped Codex role agents live in `.codex/agents/`. Use them for explicit role-based or parallel review requests; do not treat role-agent output as approval by itself.
+Project-scoped Codex role agents live in `.codex/agents/`. Project-scoped Claude Code role subagents live in `.claude/agents/`. Use them for explicit role-based or parallel review requests; do not treat role-agent or subagent output as approval by itself.
 
 ## Source-Controlled Prompts
 
@@ -96,6 +96,8 @@ Example parallel role review:
 ```text
 Spawn lead-architect, qa-engineer, security-reviewer, and documentation-reviewer agents to review this change. Wait for all of them, then summarize findings by severity.
 ```
+
+Claude Code uses the same role names under `.claude/agents/`.
 
 ## Git Hygiene
 

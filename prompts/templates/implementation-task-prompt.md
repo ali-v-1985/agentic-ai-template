@@ -11,17 +11,18 @@ You are working in Agentic AI Template.
 Read these files first:
 
 1. `AGENTS.md`
-2. `README.md`
-3. `ARCHITECTURE_INDEX.md`
-4. `CONTRIBUTING.md`
-5. `AI_BOOTSTRAP.md`
-6. `architecture/glossary.md`
-7. required constitution files
-8. required ADRs
-9. approved design documents
-10. required contracts
-11. required test plans
-12. relevant standards, playbooks, templates, and checklists
+2. `CLAUDE.md` when using Claude Code
+3. `README.md`
+4. `ARCHITECTURE_INDEX.md`
+5. `CONTRIBUTING.md`
+6. `AI_BOOTSTRAP.md`
+7. `architecture/glossary.md`
+8. required constitution files
+9. required ADRs
+10. approved design documents
+11. required contracts
+12. required test plans
+13. relevant standards, playbooks, templates, and checklists
 
 Implementation request:
 

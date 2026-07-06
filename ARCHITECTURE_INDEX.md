@@ -8,6 +8,7 @@ Use this file before starting architecture, implementation, documentation, or AI
 
 - `README.md`: project overview, purpose, scope, current status, and template setup
 - `AGENTS.md`: repository-level Codex instructions
+- `CLAUDE.md`: repository-level Claude Code instructions
 - `AI_BOOTSTRAP.md`: required instructions for AI coding assistants
 - `HUMAN_BOOTSTRAP.md`: onboarding guide for human engineers
 - `CONTRIBUTING.md`: contribution, review, and document-status workflow
@@ -25,6 +26,21 @@ Project-scoped custom Codex agents live in `.codex/agents/`.
 - `.codex/agents/devops-engineer.toml`: CI, runtime environments, deployment, operations, and local workflow
 - `.codex/agents/security-reviewer.toml`: PII, secrets, authorization, prompt injection, tool abuse, approval enforcement, audit, and dependency risk
 - `.codex/agents/documentation-reviewer.toml`: consistency, navigation, terminology, source-backed claims, templates, checklists, and generated documentation quality
+
+## Claude Code Role Subagents
+
+Project-scoped Claude Code subagents live in `.claude/agents/`.
+
+They mirror the Codex role-agent names and are configured as read-only reviewers by default:
+
+- `.claude/agents/lead-architect.md`: architecture decisions, boundaries, diagrams, approval gates, and tradeoffs
+- `.claude/agents/backend-engineer.md`: Kotlin/Spring backend and modular-monolith service design
+- `.claude/agents/frontend-engineer.md`: React Native workflows, GraphQL needs, and approval-sensitive UX
+- `.claude/agents/ai-engineer.md`: Python AI runtime, LangChain/LangGraph, agents, RAG, prompts, tools, and evaluations
+- `.claude/agents/qa-engineer.md`: test plans, fixtures, regression coverage, contracts, approval-gate tests, and evaluations
+- `.claude/agents/devops-engineer.md`: CI, runtime environments, deployment, operations, and local workflow
+- `.claude/agents/security-reviewer.md`: PII, secrets, authorization, prompt injection, tool abuse, approval enforcement, audit, and dependency risk
+- `.claude/agents/documentation-reviewer.md`: consistency, navigation, terminology, source-backed claims, templates, checklists, and generated documentation quality
 
 ## Source-Controlled Prompts
 

@@ -29,7 +29,7 @@ The template is intentionally documentation-first. Its first goal is to provide 
 
 When creating a new project from this template:
 
-1. Rename the project in `README.md`, `AGENTS.md`, `AI_BOOTSTRAP.md`, `HUMAN_BOOTSTRAP.md`, and `ARCHITECTURE_INDEX.md`.
+1. Rename the project in `README.md`, `AGENTS.md`, `CLAUDE.md`, `AI_BOOTSTRAP.md`, `HUMAN_BOOTSTRAP.md`, and `ARCHITECTURE_INDEX.md`.
 2. Replace `[PROJECT_NAME]`, `[PROJECT_DOMAIN]`, `[PRIMARY_USER]`, `[CORE_ENTITY]`, `[EXAMPLE_CAPABILITY]`, and related placeholders.
 3. Update `architecture/constitution/001-product-purpose.md` with the real product purpose, boundaries, and non-goals.
 4. Update `architecture/glossary.md` with real domain terms.
@@ -143,6 +143,7 @@ These agents are not implemented yet. Replace or remove them during project-spec
 ```text
 AI_BOOTSTRAP.md                 Instructions for AI coding assistants
 AGENTS.md                       Repository-level Codex instructions
+CLAUDE.md                       Repository-level Claude Code instructions
 HUMAN_BOOTSTRAP.md              Onboarding guide for human engineers
 ARCHITECTURE_INDEX.md           Navigation point for architecture documents
 CONTRIBUTING.md                 Contribution and review workflow
@@ -157,6 +158,7 @@ architecture/designs/           Draft and approved future design documents
 architecture/test-plans/        Draft and approved future test plans
 architecture/diagrams/          C4/Structurizr architecture diagram sources
 .codex/agents/                  Project-scoped Codex role agents
+.claude/agents/                 Project-scoped Claude Code role subagents
 prompts/                        Source-controlled prompt templates and task prompts
 scripts/verify-docs.sh          Documentation verification command
 ```
@@ -171,7 +173,7 @@ Run `./scripts/verify-docs.sh --foundation` before reviewing documentation-found
 
 ## For AI Coding Assistants
 
-Start with `AI_BOOTSTRAP.md`. Follow the required reading order. Do not generate code before the relevant design, standard, template, and review checklist exist.
+Start with `AI_BOOTSTRAP.md`. Codex also uses `AGENTS.md`; Claude Code also uses `CLAUDE.md`. Follow the required reading order. Do not generate code before the relevant design, standard, template, and review checklist exist.
 
 ## For Human Engineers
 

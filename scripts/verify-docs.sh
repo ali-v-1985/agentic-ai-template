@@ -16,6 +16,7 @@ required_files="
 README.md
 .gitignore
 AGENTS.md
+CLAUDE.md
 AI_BOOTSTRAP.md
 HUMAN_BOOTSTRAP.md
 ARCHITECTURE_INDEX.md
@@ -28,6 +29,14 @@ CONTRIBUTING.md
 .codex/agents/devops-engineer.toml
 .codex/agents/security-reviewer.toml
 .codex/agents/documentation-reviewer.toml
+.claude/agents/lead-architect.md
+.claude/agents/backend-engineer.md
+.claude/agents/frontend-engineer.md
+.claude/agents/ai-engineer.md
+.claude/agents/qa-engineer.md
+.claude/agents/devops-engineer.md
+.claude/agents/security-reviewer.md
+.claude/agents/documentation-reviewer.md
 prompts/README.md
 prompts/templates/design-task-prompt.md
 prompts/templates/implementation-task-prompt.md
@@ -108,7 +117,7 @@ if [ "$mode" = "foundation" ] || [ "$mode" = "--foundation" ]; then
     while IFS= read -r -d '' file; do
         file=${file#./}
         case "$file" in
-            *.md|*.dsl|.gitignore|.codex/agents/*.toml|scripts/verify-docs.sh)
+            *.md|*.dsl|.gitignore|.codex/agents/*.toml|.claude/agents/*.md|scripts/verify-docs.sh)
                 ;;
             *)
                 unexpected_files="${unexpected_files}
@@ -118,6 +127,7 @@ $file"
     done < <(find . \
         -path ./.git -prune -o \
         -path ./.agents -prune -o \
+        -path ./.air -prune -o \
         -type f -print0)
 
     if [ -n "$unexpected_files" ]; then
@@ -129,6 +139,38 @@ fi
 
 if ! grep -q "documentation foundation" README.md; then
     echo "README.md must preserve documentation-foundation language." >&2
+    exit 1
+fi
+
+if ! grep -q "@AI_BOOTSTRAP.md" CLAUDE.md; then
+    echo "CLAUDE.md must import AI_BOOTSTRAP.md." >&2
+    exit 1
+fi
+
+if ! grep -q "@AGENTS.md" CLAUDE.md; then
+    echo "CLAUDE.md must import AGENTS.md." >&2
+    exit 1
+fi
+
+if ! grep -q "template placeholders" CLAUDE.md; then
+    echo "CLAUDE.md must preserve template placeholder guidance." >&2
+    exit 1
+fi
+
+for agent_file in .claude/agents/*.md; do
+    description_line=$(grep -m 1 "^description:" "$agent_file")
+    if ! printf "%s\n" "$description_line" | grep -q "Use only when the user explicitly asks"; then
+        echo "Claude subagent description must preserve explicit-only activation language: $agent_file" >&2
+        exit 1
+    fi
+    if printf "%s\n" "$description_line" | grep -q "Use when asked for"; then
+        echo "Claude subagent description must not use broad automatic delegation language: $agent_file" >&2
+        exit 1
+    fi
+done
+
+if ! grep -q ".claude/agents" ARCHITECTURE_INDEX.md; then
+    echo "ARCHITECTURE_INDEX.md must list Claude Code role subagents." >&2
     exit 1
 fi
 

@@ -27,14 +27,15 @@ Start with these files:
 2. `ARCHITECTURE_INDEX.md` for navigation.
 3. `AI_BOOTSTRAP.md` to understand the rules imposed on AI coding assistants.
 4. `AGENTS.md` for repository-level Codex instructions.
-5. `CONTRIBUTING.md` for contribution and review workflow.
-6. `architecture/glossary.md` for shared terminology.
-7. `architecture/constitution/` for permanent project rules.
-8. `architecture/adr/` for accepted architecture decisions.
-9. `architecture/standards/` for implementation standards.
-10. `architecture/templates/` before writing ADRs, designs, contracts, or test plans.
-11. `architecture/playbooks/` before starting repeatable engineering work.
-12. `architecture/checklists/` before review.
+5. `CLAUDE.md` for repository-level Claude Code instructions.
+6. `CONTRIBUTING.md` for contribution and review workflow.
+7. `architecture/glossary.md` for shared terminology.
+8. `architecture/constitution/` for permanent project rules.
+9. `architecture/adr/` for accepted architecture decisions.
+10. `architecture/standards/` for implementation standards.
+11. `architecture/templates/` before writing ADRs, designs, contracts, or test plans.
+12. `architecture/playbooks/` before starting repeatable engineering work.
+13. `architecture/checklists/` before review.
 
 ## Engineering Model
 
@@ -72,7 +73,7 @@ When reviewing designs or code, treat this as a hard safety requirement, not a p
 
 Use AI assistants as collaborators, not as unchecked authors.
 
-Before asking an AI assistant to implement anything, point it to `AI_BOOTSTRAP.md` and the relevant standards, templates, playbooks, and checklists. Ask it to state which files it read and which rules apply.
+Before asking an AI assistant to implement anything, point it to `AI_BOOTSTRAP.md` and the relevant standards, templates, playbooks, and checklists. Codex should also use `AGENTS.md`; Claude Code should also use `CLAUDE.md`. Ask it to state which files it read and which rules apply.
 
 For meaningful changes, ask for a design or ADR first. For generated code, review boundaries, tests, observability, security, and human approval behavior before accepting the change.
 

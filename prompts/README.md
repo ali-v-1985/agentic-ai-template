@@ -29,7 +29,7 @@ Prompts here are operating artifacts. They must preserve the project constitutio
 
 ## Usage
 
-Use a prompt by pasting or referencing it in a Codex task. Example:
+Use a prompt by pasting or referencing it in a Codex or Claude Code task. Example:
 
 ```text
 Use prompts/templates/design-task-prompt.md to create the next design package for `[EXAMPLE_CAPABILITY]`.
